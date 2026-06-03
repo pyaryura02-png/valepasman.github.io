@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vale Pasman Cerámica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crudo: #F5F0E8;
+    --arena: #E8DDD0;
+    --arcilla: #C4956A;
+    --tierra: #8B6347;
+    --piedra: #9B9189;
+    --gris-calido: #6B6259;
+    --marron-suave: #4A3728;
+    --terracota: #B5624A;
+    --oliva: #7A7D5A;
+    --blanco-calido: #FAF7F2;
+    --texto: #2D2420;
+    --texto-suave: #6B5D55;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--blanco-calido);
+    color: var(--texto);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--blanco-calido);
+    border-bottom: 1px solid var(--arena);
+    padding: 0 5vw;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.06); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: .08em;
+    color: var(--marron-suave);
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; color: var(--arcilla); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Jost', sans-serif;
+    font-size: .78rem;
+    font-weight: 400;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gris-calido);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--arcilla); }
+
+  /* hamburger */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--marron-suave);
+    transition: .3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 64px; left: 0; right: 0; bottom: 0;
+    background: var(--blanco-calido);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: .06em;
+    color: var(--marron-suave);
+    text-decoration: none;
+  }
+
+  /* ── SECCIONES ── */
+  section { padding-top: 64px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 64px;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vw 5vw 6vw 8vw;
+    background: var(--blanco-calido);
+  }
+
+  .hero-eyebrow {
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--arcilla);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.12;
+    color: var(--marron-suave);
+    margin-bottom: 1.8rem;
+  }
+  .hero-title em { font-style: italic; color: var(--arcilla); }
+
+  .hero-subtitle {
+    font-size: .95rem;
+    line-height: 1.75;
+    color: var(--texto-suave);
+    max-width: 380px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--arcilla);
+    color: white;
+    padding: .85rem 2.2rem;
+    font-size: .8rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background .2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--tierra); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--marron-suave);
+    padding: .85rem 2.2rem;
+    font-size: .8rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid var(--arena);
+    cursor: pointer;
+    transition: border-color .2s, color .2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--arcilla); color: var(--arcilla); }
+
+  .hero-image {
+    position: relative;
+    background: var(--arena);
+    overflow: hidden;
+  }
+  .hero-image img,
+  .hero-image .img-placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .img-placeholder {
+    background: linear-gradient(135deg, var(--arena) 0%, #D4C4B0 50%, var(--arcilla) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,.6);
+    letter-spacing: .1em;
+    font-style: italic;
+  }
+
+  /* ── ACCESOS RÁPIDOS ── */
+  .quick-access {
+    background: var(--crudo);
+    padding: 5rem 8vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .qa-block {
+    background: var(--blanco-calido);
+    padding: 3.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: background .2s;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .qa-block:hover { background: var(--arena); }
+  .qa-icon {
+    font-size: 1.6rem;
+    margin-bottom: .5rem;
+  }
+  .qa-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--marron-suave);
+  }
+  .qa-block p {
+    font-size: .88rem;
+    color: var(--texto-suave);
+    line-height: 1.6;
+  }
+  .qa-link {
+    font-size: .75rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--arcilla);
+    margin-top: .5rem;
+  }
+
+  /* ── CONTENEDOR GENERAL ── */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5vw;
+  }
+
+  /* ── SECCIÓN TITLE STYLE ── */
+  .section-eyebrow {
+    font-size: .7rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--arcilla);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--marron-suave);
+    line-height: 1.15;
+  }
+  .section-title em { font-style: italic; }
+
+  /* ── PRODUCTOS DESTACADOS ── */
+  .productos-section {
+    padding: 7rem 5vw;
+    background: var(--blanco-calido);
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .ver-todos {
+    font-size: .75rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--arcilla);
+    text-decoration: none;
+    border-bottom: 1px solid var(--arcilla);
+    padding-bottom: 2px;
+  }
+
+  .productos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .producto-card {
+    cursor: pointer;
+  }
+  .producto-card:hover .producto-img { transform: scale(1.02); }
+
+  .producto-img-wrap {
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    background: var(--arena);
+    margin-bottom: 1.2rem;
+    position: relative;
+  }
+  .producto-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+  }
+  .producto-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--marron-suave);
+    color: white;
+    font-size: .65rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .3rem .7rem;
+  }
+  .badge-terracota { background: var(--terracota); }
+  .badge-oliva { background: var(--oliva); }
+
+  .producto-info h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--marron-suave);
+    margin-bottom: .3rem;
+  }
+  .producto-info .categoria {
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--piedra);
+    margin-bottom: .5rem;
+  }
+  .producto-info .precio {
+    font-size: .95rem;
+    color: var(--arcilla);
+  }
+
+  /* ── FILOSOFÍA ── */
+  .filosofia {
+    background: var(--arena);
+    padding: 8rem 5vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+    align-items: center;
+  }
+  .filosofia-img {
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, #C4A882, #8B6347);
+    overflow: hidden;
+    position: relative;
+  }
+  .filosofia-img .img-placeholder {
+    height: 100%;
+  }
+  .filosofia-text .section-eyebrow { margin-bottom: 1.2rem; }
+  .filosofia-text .section-title { margin-bottom: 2rem; }
+  .filosofia-body {
+    font-size: .95rem;
+    line-height: 1.85;
+    color: var(--texto-suave);
+    margin-bottom: 2rem;
+  }
+  .filosofia-detalle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--arcilla);
+    border-left: 2px solid var(--arcilla);
+    padding-left: 1.5rem;
+    line-height: 1.5;
+  }
+
+  /* ── TALLERES PREVIEW ── */
+  .talleres-preview {
+    padding: 7rem 5vw;
+    background: var(--blanco-calido);
+  }
+  .talleres-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .taller-card {
+    border: 1.5px solid var(--arena);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    transition: border-color .2s, background .2s;
+    text-decoration: none;
+  }
+  .taller-card:hover { border-color: var(--arcilla); background: var(--crudo); }
+  .taller-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .taller-tag {
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .3rem .8rem;
+    border: 1px solid var(--arena);
+    color: var(--piedra);
+  }
+  .taller-tag.nivel { border-color: var(--arcilla); color: var(--arcilla); }
+  .taller-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--marron-suave);
+  }
+  .taller-card p {
+    font-size: .88rem;
+    line-height: 1.65;
+    color: var(--texto-suave);
+  }
+  .taller-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: .5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--arena);
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .taller-precio {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--marron-suave);
+  }
+  .taller-cupos {
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--terracota);
+  }
+
+  /* ── SOBRE MÍ PREVIEW ── */
+  .sobre-preview {
+    background: var(--marron-suave);
+    padding: 8rem 5vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+    align-items: center;
+  }
+  .sobre-preview .section-eyebrow { color: var(--arcilla); }
+  .sobre-preview .section-title { color: var(--crudo); }
+  .sobre-preview .section-title em { color: var(--arcilla); }
+  .sobre-body {
+    font-size: .95rem;
+    line-height: 1.85;
+    color: rgba(245,240,232,.7);
+    margin: 1.8rem 0 2.5rem;
+  }
+  .sobre-img {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #6B5347, #4A3728);
+    overflow: hidden;
+  }
+
+  /* ── TESTIMONIOS ── */
+  .testimonios {
+    padding: 7rem 5vw;
+    background: var(--crudo);
+  }
+  .testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .testimonio-card {
+    background: var(--blanco-calido);
+    padding: 2.5rem;
+  }
+  .estrellas {
+    color: var(--arcilla);
+    font-size: 1rem;
+    letter-spacing: .1em;
+    margin-bottom: 1rem;
+  }
+  .testimonio-texto {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--marron-suave);
+    margin-bottom: 1.5rem;
+  }
+  .testimonio-autor {
+    font-size: .78rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--piedra);
+  }
+
+  /* ── INSTAGRAM / WPP ── */
+  .contacto-rapido {
+    padding: 6rem 5vw;
+    background: var(--blanco-calido);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .cr-block {
+    padding: 4rem 3.5rem;
+    background: var(--arena);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .cr-block:first-child { background: var(--arcilla); }
+  .cr-block:first-child h3,
+  .cr-block:first-child p { color: white; }
+  .cr-block:first-child .btn-primary { background: white; color: var(--arcilla); }
+  .cr-icon { font-size: 2rem; }
+  .cr-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--marron-suave);
+  }
+  .cr-block p {
+    font-size: .88rem;
+    line-height: 1.65;
+    color: var(--texto-suave);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--texto);
+    color: var(--arena);
+    padding: 5rem 5vw 2.5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+  .footer-brand .nav-logo { color: var(--crudo); font-size: 1.4rem; }
+  .footer-brand p {
+    font-size: .85rem;
+    line-height: 1.75;
+    color: rgba(232,221,208,.55);
+    margin-top: 1.2rem;
+    max-width: 280px;
+  }
+  .footer-col h5 {
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--arcilla);
+    margin-bottom: 1.5rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .8rem; }
+  .footer-col a {
+    font-size: .85rem;
+    color: rgba(232,221,208,.6);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-col a:hover { color: var(--arcilla); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .75rem;
+    color: rgba(232,221,208,.35);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* ══════════════════════════════
+     PÁGINAS INTERNAS
+  ══════════════════════════════ */
+  .page { display: none; min-height: 100vh; padding-top: 64px; }
+  .page.active { display: block; }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    background: var(--crudo);
+    padding: 5rem 5vw 4rem;
+    border-bottom: 1px solid var(--arena);
+  }
+
+  /* ── PIEZAS PAGE ── */
+  .filtros {
+    display: flex;
+    gap: .6rem;
+    flex-wrap: wrap;
+    margin: 3rem 5vw 2rem;
+  }
+  .filtro-btn {
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .55rem 1.3rem;
+    border: 1.5px solid var(--arena);
+    background: transparent;
+    color: var(--gris-calido);
+    cursor: pointer;
+    transition: .2s;
+    font-family: 'Jost', sans-serif;
+  }
+  .filtro-btn:hover, .filtro-btn.active {
+    border-color: var(--arcilla);
+    color: var(--arcilla);
+    background: var(--crudo);
+  }
+
+  .piezas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    padding: 2rem 5vw 7rem;
+  }
+
+  /* ── MODAL PIEZA ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(45,36,32,.55);
+    z-index: 200;
+    backdrop-filter: blur(3px);
+  }
+  .modal-overlay.open { display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+  .modal {
+    background: var(--blanco-calido);
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 1.2rem; right: 1.5rem;
+    background: none; border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--gris-calido);
+    z-index: 10;
+  }
+  .modal-imgs {
+    background: var(--arena);
+    aspect-ratio: 1;
+    min-height: 400px;
+  }
+  .modal-info {
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .modal-info .categoria { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--arcilla); }
+  .modal-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--marron-suave);
+    line-height: 1.2;
+  }
+  .modal-precio {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--arcilla);
+    border-top: 1px solid var(--arena);
+    border-bottom: 1px solid var(--arena);
+    padding: .8rem 0;
+  }
+  .modal-desc {
+    font-size: .88rem;
+    line-height: 1.8;
+    color: var(--texto-suave);
+  }
+  .modal-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+  }
+  .spec-item {
+    font-size: .78rem;
+    color: var(--texto-suave);
+  }
+  .spec-item strong {
+    display: block;
+    font-size: .65rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--piedra);
+    margin-bottom: .2rem;
+    font-weight: 500;
+  }
+  .modal-nota {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: .9rem;
+    color: var(--arcilla);
+    border-left: 2px solid var(--arcilla);
+    padding-left: 1rem;
+    line-height: 1.5;
+  }
+  .modal-wpp {
+    background: #25D366;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    text-decoration: none;
+    font-size: .8rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    transition: background .2s;
+    margin-top: auto;
+  }
+  .modal-wpp:hover { background: #1ebb57; }
+  .btn-encargo {
+    background: var(--arcilla);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    text-decoration: none;
+    font-size: .8rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    display: block;
+    transition: background .2s;
+  }
+  .btn-encargo:hover { background: var(--tierra); }
+
+  /* ── TALLERES PAGE ── */
+  .talleres-full {
+    padding: 4rem 5vw 7rem;
+  }
+  .taller-card-full {
+    background: var(--crudo);
+    padding: 3rem;
+    margin-bottom: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    border: 1px solid var(--arena);
+    transition: border-color .2s;
+  }
+  .taller-card-full:hover { border-color: var(--arcilla); }
+  .tf-meta { display: flex; gap: .7rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .tf-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--marron-suave);
+    margin-bottom: .8rem;
+  }
+  .tf-desc {
+    font-size: .9rem;
+    line-height: 1.75;
+    color: var(--texto-suave);
+    margin-bottom: 1.5rem;
+  }
+  .tf-specs {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .tf-spec {
+    font-size: .8rem;
+    color: var(--texto-suave);
+  }
+  .tf-spec strong {
+    display: block;
+    font-size: .65rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--piedra);
+    margin-bottom: .2rem;
+  }
+  .tf-cta {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    align-items: flex-end;
+    min-width: 160px;
+  }
+  .tf-precio-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--arcilla);
+    text-align: right;
+  }
+  .tf-cupos-aviso {
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--terracota);
+    text-align: right;
+  }
+  .faq-section {
+    margin-top: 5rem;
+    max-width: 700px;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--arena);
+    padding: 1.5rem 0;
+    cursor: pointer;
+  }
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--marron-suave);
+    font-weight: 400;
+  }
+  .faq-q .arrow { transition: transform .2s; }
+  .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+  .faq-a {
+    display: none;
+    font-size: .88rem;
+    line-height: 1.75;
+    color: var(--texto-suave);
+    padding-top: 1rem;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ── SOBRE MÍ PAGE ── */
+  .sobre-page {
+    padding: 4rem 5vw 7rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+    align-items: start;
+  }
+  .sobre-page-img {
+    position: sticky;
+    top: 80px;
+  }
+  .sobre-foto {
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, var(--arena), var(--arcilla));
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .sobre-valores {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .valor-item {
+    border-left: 2px solid var(--arcilla);
+    padding-left: 1.2rem;
+  }
+  .valor-item h5 {
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--arcilla);
+    margin-bottom: .3rem;
+  }
+  .valor-item p {
+    font-size: .85rem;
+    color: var(--texto-suave);
+    line-height: 1.6;
+  }
+  .sobre-content { padding-top: 1rem; }
+  .sobre-content .section-eyebrow { margin-bottom: 1rem; }
+  .sobre-content .section-title { margin-bottom: 2rem; }
+  .sobre-content p {
+    font-size: .95rem;
+    line-height: 1.9;
+    color: var(--texto-suave);
+    margin-bottom: 1.4rem;
+  }
+  .sobre-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--marron-suave);
+    border-top: 1px solid var(--arena);
+    border-bottom: 1px solid var(--arena);
+    padding: 2rem 0;
+    margin: 2.5rem 0;
+    line-height: 1.5;
+  }
+
+  /* ── CONTACTO PAGE ── */
+  .contacto-page {
+    padding: 4rem 5vw 7rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+  }
+  .contacto-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--marron-suave);
+    margin-bottom: 1.5rem;
+  }
+  .contacto-info p {
+    font-size: .9rem;
+    line-height: 1.75;
+    color: var(--texto-suave);
+    margin-bottom: 2rem;
+  }
+  .contacto-canales {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .canal {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    padding: 1.2rem 1.5rem;
+    border: 1.5px solid var(--arena);
+    transition: border-color .2s;
+  }
+  .canal:hover { border-color: var(--arcilla); }
+  .canal-icon { font-size: 1.3rem; }
+  .canal-info strong {
+    display: block;
+    font-size: .8rem;
+    letter-spacing: .08em;
+    color: var(--marron-suave);
+    margin-bottom: .15rem;
+  }
+  .canal-info span { font-size: .8rem; color: var(--texto-suave); }
+  .horario-aviso {
+    font-size: .8rem;
+    color: var(--piedra);
+    font-style: italic;
+  }
+  .contacto-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+  }
+  .form-group label {
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gris-calido);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--crudo);
+    border: 1.5px solid var(--arena);
+    padding: .85rem 1rem;
+    font-family: 'Jost', sans-serif;
+    font-size: .9rem;
+    color: var(--texto);
+    outline: none;
+    transition: border-color .2s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--arcilla); }
+  .form-nota {
+    font-size: .78rem;
+    color: var(--piedra);
+    line-height: 1.6;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-image { aspect-ratio: 4/3; }
+    .hero-text { padding: 3rem 5vw; }
+    .quick-access { grid-template-columns: 1fr; padding: 3rem 5vw; }
+    .productos-grid { grid-template-columns: repeat(2, 1fr); }
+    .filosofia { grid-template-columns: 1fr; }
+    .talleres-grid { grid-template-columns: 1fr; }
+    .sobre-preview { grid-template-columns: 1fr; }
+    .sobre-preview .sobre-img { aspect-ratio: 4/3; order: -1; }
+    .testimonios-grid { grid-template-columns: 1fr; }
+    .contacto-rapido { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .modal { grid-template-columns: 1fr; }
+    .modal-imgs { aspect-ratio: 4/3; min-height: auto; }
+    .taller-card-full { grid-template-columns: 1fr; }
+    .tf-cta { align-items: flex-start; }
+    .sobre-page { grid-template-columns: 1fr; }
+    .sobre-page-img { position: static; }
+    .contacto-page { grid-template-columns: 1fr; }
+    .piezas-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+  }
+
+  @media (max-width: 540px) {
+    .productos-grid { grid-template-columns: 1fr; }
+    .piezas-grid { grid-template-columns: 1fr; }
+    .hero-ctas { flex-direction: column; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="showPage('home')">Vale Pasman <span>Cerámica</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('piezas')">Piezas</a></li>
+    <li><a href="#" onclick="showPage('talleres')">Talleres</a></li>
+    <li><a href="#" onclick="showPage('sobre')">Sobre mí</a></li>
+    <li><a href="#" onclick="showPage('contacto')">Contacto</a></li>
+  </ul>
+  <div class="nav-toggle" onclick="toggleMenu()" id="navToggle">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('piezas'); toggleMenu()">Piezas</a>
+  <a href="#" onclick="showPage('talleres'); toggleMenu()">Talleres</a>
+  <a href="#" onclick="showPage('sobre'); toggleMenu()">Sobre mí</a>
+  <a href="#" onclick="showPage('contacto'); toggleMenu()">Contacto</a>
+</div>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:0">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Cerámica artesanal · Buenos Aires</p>
+      <h1 class="hero-title">Piezas que se<br>hacen <em>a mano</em>,<br>para quedarse.</h1>
+      <p class="hero-subtitle">Cada taza, cuenco o florero lleva horas de trabajo, materiales nobles y decisiones que no se repiten. Series limitadas y piezas únicas para tu mesa, tu espacio o para regalar con intención.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary" onclick="showPage('piezas')">Ver piezas</a>
+        <a href="#" class="btn-secondary" onclick="showPage('talleres')">Talleres</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="img-placeholder" style="height:100%;min-height:500px">
+        [ foto hero ]
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESOS RÁPIDOS -->
+  <div class="quick-access">
+    <a class="qa-block" href="#" onclick="showPage('piezas')">
+      <div class="qa-icon">◯</div>
+      <h3>Piezas</h3>
+      <p>Tazas, cuencos, floreros, sets y piezas únicas. Todo hecho en mi taller, con arcilla y tiempo.</p>
+      <span class="qa-link">Explorar →</span>
+    </a>
+    <a class="qa-block" href="#" onclick="showPage('talleres')">
+      <div class="qa-icon">◇</div>
+      <h3>Talleres</h3>
+      <p>Aprendé cerámica desde cero o seguí avanzando. Grupos pequeños, espacio propio y materiales incluidos.</p>
+      <span class="qa-link">Ver fechas →</span>
+    </a>
+  </div>
+
+  <!-- PRODUCTOS DESTACADOS -->
+  <section class="productos-section">
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Lo que hay ahora</p>
+        <h2 class="section-title">Piezas <em>disponibles</em></h2>
+      </div>
+      <a href="#" class="ver-todos" onclick="showPage('piezas')">Ver todo</a>
+    </div>
+    <div class="productos-grid">
+      <div class="producto-card" onclick="openModal('taza-miel')">
+        <div class="producto-img-wrap">
+          <div class="img-placeholder producto-img" style="height:100%">[ foto ]</div>
+          <span class="producto-badge badge-terracota">Pocas unidades</span>
+        </div>
+        <div class="producto-info">
+          <p class="categoria">Tazas</p>
+          <h4>Taza Miel · serie A</h4>
+          <p class="precio">$8.500</p>
+        </div>
+      </div>
+      <div class="producto-card" onclick="openModal('cuenco-ceniza')">
+        <div class="producto-img-wrap">
+          <div class="img-placeholder producto-img" style="height:100%">[ foto ]</div>
+          <span class="producto-badge">Hecho a mano</span>
+        </div>
+        <div class="producto-info">
+          <p class="categoria">Cuencos</p>
+          <h4>Cuenco Ceniza</h4>
+          <p class="precio">$12.000</p>
+        </div>
+      </div>
+      <div class="producto-card" onclick="openModal('florero-campo')">
+        <div class="producto-img-wrap">
+          <div class="img-placeholder producto-img" style="height:100%">[ foto ]</div>
+          <span class="producto-badge badge-oliva">Ideal para regalar</span>
+        </div>
+        <div class="producto-info">
+          <p class="categoria">Floreros</p>
+          <h4>Florero Campo</h4>
+          <p class="precio">$15.500</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILOSOFÍA -->
+  <section class="filosofia">
+    <div class="filosofia-img">
+      <div class="img-placeholder" style="height:100%;min-height:420px">[ foto manos / taller ]</div>
+    </div>
+    <div class="filosofia-text">
+      <p class="section-eyebrow">Lo que hay detrás</p>
+      <h2 class="section-title">Cada pieza<br>es una <em>decisión</em></h2>
+      <p class="filosofia-body">No trabajo con moldes ni en serie. Cada forma que hago es una negociación entre mis manos y la arcilla. Eso significa que dos tazas del mismo modelo nunca son idénticas — y para mí, eso no es un defecto.</p>
+      <p class="filosofia-body">Trabajo con arcillas y esmaltes de procedencia conocida, en pequeñas cantidades. Cuando una serie se agota, se agota.</p>
+      <p class="filosofia-detalle">"Lo artesanal no es imperfecto. Es irreproducible."</p>
+    </div>
+  </section>
+
+  <!-- TALLERES PREVIEW -->
+  <section class="talleres-preview">
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Próximas fechas</p>
+        <h2 class="section-title">Talleres <em>abiertos</em></h2>
+      </div>
+      <a href="#" class="ver-todos" onclick="showPage('talleres')">Ver todos</a>
+    </div>
+    <div class="talleres-grid">
+      <a class="taller-card" href="#" onclick="showPage('talleres')">
+        <div class="taller-meta">
+          <span class="taller-tag">Sábados</span>
+          <span class="taller-tag nivel">Principiantes</span>
+        </div>
+        <h3>Iniciación a la cerámica</h3>
+        <p>4 encuentros para conocer la arcilla desde cero. Modelado a mano, introducción al torno y esmaltes básicos. Sin experiencia previa.</p>
+        <div class="taller-footer">
+          <span class="taller-precio">$28.000 / ciclo</span>
+          <span class="taller-cupos">3 cupos disponibles</span>
+        </div>
+      </a>
+      <a class="taller-card" href="#" onclick="showPage('talleres')">
+        <div class="taller-meta">
+          <span class="taller-tag">Jueves noche</span>
+          <span class="taller-tag nivel">Todos los niveles</span>
+        </div>
+        <h3>Taller de modelado libre</h3>
+        <p>Espacio abierto para trabajar en proyectos propios con acompañamiento. Ideal para quienes ya tienen base y quieren tiempo de práctica.</p>
+        <div class="taller-footer">
+          <span class="taller-precio">$9.000 / clase</span>
+          <span class="taller-cupos">Cupos disponibles</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ PREVIEW -->
+  <section class="sobre-preview">
+    <div>
+      <p class="section-eyebrow">Quién está detrás</p>
+      <h2 class="section-title">Hola, soy <em>Vale</em></h2>
+      <p class="sobre-body">Trabajo la cerámica desde hace ocho años. Empecé en un taller prestado, con una mesa compartida y muchas piezas que se rompieron antes de secarse. Hoy tengo mi propio espacio en Buenos Aires, donde hago mis piezas y doy talleres a grupos pequeños.</p>
+      <p class="sobre-body">Me interesa la cerámica funcional: objetos que se usen, que estén en las manos, que acompañen el mate de la mañana o el florero del comedor.</p>
+      <a href="#" class="btn-secondary" style="color:var(--crudo);border-color:rgba(245,240,232,.3)" onclick="showPage('sobre')">Leer más</a>
+    </div>
+    <div class="sobre-img">
+      <div class="img-placeholder" style="height:100%;min-height:400px">[ foto Vale ]</div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="testimonios">
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Lo que dicen</p>
+        <h2 class="section-title">Quienes ya <em>compraron</em></h2>
+      </div>
+    </div>
+    <div class="testimonios-grid">
+      <div class="testimonio-card">
+        <div class="estrellas">★★★★★</div>
+        <p class="testimonio-texto">"Compré una taza para regalar y terminé quedándome con otra. La calidad se nota apenas la tenés en la mano."</p>
+        <p class="testimonio-autor">— Lucía M., CABA</p>
+      </div>
+      <div class="testimonio-card">
+        <div class="estrellas">★★★★★</div>
+        <p class="testimonio-texto">"Hice el taller de iniciación sin saber nada y fue una experiencia increíble. Vale explica muy bien y el espacio es hermoso."</p>
+        <p class="testimonio-autor">— Martín G., Palermo</p>
+      </div>
+      <div class="testimonio-card">
+        <div class="estrellas">★★★★★</div>
+        <p class="testimonio-texto">"Los cuencos que compré los uso todos los días. Que cada uno sea diferente al otro es lo que más me gusta."</p>
+        <p class="testimonio-autor">— Sofía R., Villa Urquiza</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WPP / INSTAGRAM -->
+  <section class="contacto-rapido">
+    <div class="cr-block">
+      <div class="cr-icon">💬</div>
+      <h3>¿Tenés una duda?</h3>
+      <p>Escribime por WhatsApp. Respondo consultas sobre piezas, encargos, envíos y talleres.</p>
+      <a href="https://wa.me/5491100000000?text=Hola%20Vale!%20Te%20escribo%20desde%20tu%20web" target="_blank" class="btn-primary">Escribir por WhatsApp</a>
+    </div>
+    <div class="cr-block">
+      <div class="cr-icon">📷</div>
+      <h3>Seguí el proceso</h3>
+      <p>En Instagram muestro el trabajo de taller, las series nuevas y los próximos talleres antes que en ningún otro lado.</p>
+      <a href="https://instagram.com/valepasmanceramica" target="_blank" class="btn-secondary">@valepasmanceramica</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" onclick="showPage('home')">Vale Pasman <span>Cerámica</span></a>
+        <p>Cerámica artesanal hecha a mano en Buenos Aires. Piezas únicas y talleres en grupos pequeños.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Tienda</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('piezas')">Tazas</a></li>
+          <li><a href="#" onclick="showPage('piezas')">Cuencos</a></li>
+          <li><a href="#" onclick="showPage('piezas')">Floreros</a></li>
+          <li><a href="#" onclick="showPage('piezas')">Sets</a></li>
+          <li><a href="#" onclick="showPage('piezas')">Encargos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Talleres</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('talleres')">Iniciación</a></li>
+          <li><a href="#" onclick="showPage('talleres')">Modelado libre</a></li>
+          <li><a href="#" onclick="showPage('talleres')">Torno</a></li>
+          <li><a href="#" onclick="showPage('talleres')">Intensivos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="https://wa.me/5491100000000" target="_blank">WhatsApp</a></li>
+          <li><a href="https://instagram.com/valepasmanceramica" target="_blank">Instagram</a></li>
+          <li><a href="#" onclick="showPage('contacto')">Formulario</a></li>
+          <li><a href="#" onclick="showPage('sobre')">Sobre mí</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Vale Pasman Cerámica · Buenos Aires</span>
+      <span>Hecho a mano, con intención.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════ PIEZAS ══════════ -->
+<div id="piezas" class="page">
+  <div class="page-header">
+    <div class="container">
+      <p class="section-eyebrow">Tienda</p>
+      <h1 class="section-title">Las <em>piezas</em></h1>
+    </div>
+  </div>
+
+  <div class="filtros">
+    <button class="filtro-btn active" onclick="filterPiezas('todo', this)">Todo</button>
+    <button class="filtro-btn" onclick="filterPiezas('tazas', this)">Tazas</button>
+    <button class="filtro-btn" onclick="filterPiezas('cuencos', this)">Cuencos</button>
+    <button class="filtro-btn" onclick="filterPiezas('floreros', this)">Floreros</button>
+    <button class="filtro-btn" onclick="filterPiezas('sets', this)">Sets</button>
+    <button class="filtro-btn" onclick="filterPiezas('unicas', this)">Piezas únicas</button>
+  </div>
+
+  <div class="piezas-grid">
+    <div class="producto-card" data-cat="tazas" onclick="openModal('taza-miel')">
+      <div class="producto-img-wrap">
+        <div class="img-placeholder producto-img" style="height:100%">[ foto ]</div>
+        <span class="producto-badge badge-terracota">Pocas unidades</span>
+      </div>
+      <div class="producto-info">
+        <p class="categoria">Tazas</p>
+        <h4>Taza Miel · serie A</h4>
+        <p class="precio">$8.500</p>
+      </div>
+    </div>
+    <div class="producto-card" data-cat="cuencos" onclick="openModal('cuenco-ceniza')">
+      <div class="producto-img-wrap">
+        <div class="img-placeholder producto-img" style="height:100%">[ foto ]</div>
+        <span class="producto-badge">Hecho a mano</span>
+      </div>
+      <div class="producto-info">
+        <p class="categoria">Cuencos</p>
+        <h4>Cuenco Ceniza</h4>
+        <p class="precio">$12.000</p>
+      </div>
+    </div>
+    <div class="producto-card" data-cat="floreros" onclick="openModal('florero-campo')">
+      <div class="producto-img-wrap">
+        <div class="img-placeholder producto-img" style="height:100%">[ foto ]</div>
+        <span class="producto-badge badge-oliva">Ideal para regalar</span>
+      </div>
+      <div class="producto-info">
+        <p class="categoria">Floreros</p>
+        <h4>Florero Campo</h4>
+        <p class="precio">$15.500</p>
+      </div>
+    </div>
+    <div class="producto-card" data-cat="tazas" onclick="openModal('taza-gris')">
+      <div class="producto-img-wrap">
+        <div class="img-placeholder producto-img" style="height:100%">[ foto ]</div>
+        <span class="producto-badge">Nueva colección</span>
+      </div>
+      <div class="producto-info">
+        <p class="categoria">Tazas</p>
+        <h4>Taza Piedra</h4>
+        <p class="precio">$9.000</p>
+      </div>
+    </div>
+    <div class="producto-card" data-cat="sets" onclick="openModal('set-desayuno')">
+      <div class="producto-img-wrap">
+        <div class="img-placeholder producto-img" style="height:100%">[ foto ]</div>
+        <span class="producto-badge badge-oliva">Ideal para regalar</span>
+      </div>
+      <div class="producto-info">
+        <p class="categoria">Sets</p>
+        <h4>Set Desayuno · 2 piezas</h4>
+        <p class="precio">$19.500</p>
+      </div>
+    </div>
+    <div class="producto-card" data-cat="unicas" onclick="openModal('pieza-unica-1')">
+      <div class="producto-img-wrap">
+        <div class="img-placeholder producto-img" style="height:100%">[ foto ]</div>
+        <span class="producto-badge badge-terracota">Pieza única</span>
+      </div>
+      <div class="producto-info">
+        <p class="categoria">Piezas únicas</p>
+        <h4>Vasija Irregular N°3</h4>
+        <p class="precio">$28.000</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PIEZA -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-imgs">
+      <div class="img-placeholder" id="modalImg" style="height:100%;min-height:380px">[ foto ]</div>
+    </div>
+    <div class="modal-info">
+      <p class="categoria" id="modalCat"></p>
+      <h2 id="modalNombre"></h2>
+      <p class="modal-precio" id="modalPrecio"></p>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-specs" id="modalSpecs"></div>
+      <p class="modal-nota">Cada pieza es única. Pueden existir pequeñas variaciones en tono, textura o forma — es parte de lo que significa estar hecho a mano.</p>
+      <a id="modalWpp" href="#" target="_blank" class="btn-encargo">Consultar disponibilidad por WhatsApp →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TALLERES ══════════ -->
+<div id="talleres" class="page">
+  <div class="page-header">
+    <div class="container">
+      <p class="section-eyebrow">Aprendé cerámica</p>
+      <h1 class="section-title">Los <em>talleres</em></h1>
+      <p style="margin-top:1.2rem;font-size:.95rem;color:var(--texto-suave);max-width:500px;line-height:1.75">Grupos de máximo 6 personas. Materiales incluidos. No hace falta experiencia previa para la mayoría de los talleres.</p>
+    </div>
+  </div>
+
+  <div class="talleres-full container">
+    <div style="height:3rem"></div>
+
+    <div class="taller-card-full">
+      <div>
+        <div class="tf-meta">
+          <span class="taller-tag">Sábados 10–13h</span>
+          <span class="taller-tag nivel">Principiantes</span>
+          <span class="taller-tag">4 clases</span>
+        </div>
+        <h3 class="tf-title">Iniciación a la cerámica</h3>
+        <p class="tf-desc">El punto de entrada para quienes nunca tocaron arcilla o lo hicieron hace mucho. Empezamos por el modelado a mano — pellizco, rollo, placa — y terminamos con una introducción al torno. En cada clase hacemos piezas reales que se llevan a casa.</p>
+        <div class="tf-specs">
+          <div class="tf-spec"><strong>Duración</strong>3 hs por clase</div>
+          <div class="tf-spec"><strong>Cupos</strong>6 personas máx.</div>
+          <div class="tf-spec"><strong>Incluye</strong>Materiales + horneado</div>
+          <div class="tf-spec"><strong>Nivel</strong>Sin experiencia previa</div>
+          <div class="tf-spec"><strong>Modalidad</strong>Presencial, CABA</div>
+        </div>
+      </div>
+      <div class="tf-cta">
+        <p class="tf-precio-big">$28.000</p>
+        <p class="tf-cupos-aviso">3 cupos disponibles</p>
+        <a href="https://wa.me/5491100000000?text=Hola%20Vale!%20Quiero%20anotarme%20al%20taller%20de%20Iniciaci%C3%B3n" target="_blank" class="btn-primary">Reservar lugar</a>
+      </div>
+    </div>
+
+    <div class="taller-card-full">
+      <div>
+        <div class="tf-meta">
+          <span class="taller-tag">Jueves 19–21h</span>
+          <span class="taller-tag nivel">Todos los niveles</span>
+          <span class="taller-tag">Clase suelta</span>
+        </div>
+        <h3 class="tf-title">Modelado libre</h3>
+        <p class="tf-desc">Una noche por semana para trabajar a tu ritmo. Traés tu proyecto o empezás uno con orientación. Ideal para quienes ya hicieron el taller de iniciación o tienen alguna base. El espacio, las herramientas y los materiales están incluidos.</p>
+        <div class="tf-specs">
+          <div class="tf-spec"><strong>Duración</strong>2 hs</div>
+          <div class="tf-spec"><strong>Cupos</strong>5 personas máx.</div>
+          <div class="tf-spec"><strong>Incluye</strong>Materiales + horneado</div>
+          <div class="tf-spec"><strong>Nivel</strong>Intermedio</div>
+          <div class="tf-spec"><strong>Modalidad</strong>Presencial, CABA</div>
+        </div>
+      </div>
+      <div class="tf-cta">
+        <p class="tf-precio-big">$9.000</p>
+        <p class="tf-cupos-aviso">Cupos disponibles</p>
+        <a href="https://wa.me/5491100000000?text=Hola%20Vale!%20Quiero%20anotarme%20al%20taller%20de%20Modelado%20libre" target="_blank" class="btn-primary">Reservar lugar</a>
+      </div>
+    </div>
+
+    <div class="taller-card-full">
+      <div>
+        <div class="tf-meta">
+          <span class="taller-tag">Domingos · fecha a coordinar</span>
+          <span class="taller-tag nivel">Todos los niveles</span>
+          <span class="taller-tag">Workshop 1 día</span>
+        </div>
+        <h3 class="tf-title">Intensivo de esmaltado</h3>
+        <p class="tf-desc">Un workshop de día completo enfocado en el color y la textura. Aprendés a mezclar y aplicar esmaltes, entendés cómo reacciona el fuego con cada pigmento y te llevás 3 piezas terminadas para hornear. Se puede hacer sin experiencia en torno.</p>
+        <div class="tf-specs">
+          <div class="tf-spec"><strong>Duración</strong>6 hs</div>
+          <div class="tf-spec"><strong>Cupos</strong>6 personas máx.</div>
+          <div class="tf-spec"><strong>Incluye</strong>Materiales + horneado + almuerzo</div>
+          <div class="tf-spec"><strong>Nivel</strong>Básico–Intermedio</div>
+          <div class="tf-spec"><strong>Modalidad</strong>Presencial, CABA</div>
+        </div>
+      </div>
+      <div class="tf-cta">
+        <p class="tf-precio-big">$35.000</p>
+        <p class="tf-cupos-aviso">Consultar fecha</p>
+        <a href="https://wa.me/5491100000000?text=Hola%20Vale!%20Consulto%20por%20el%20intensivo%20de%20esmaltado" target="_blank" class="btn-primary">Consultar fecha</a>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <p class="section-eyebrow" style="margin-bottom:1.5rem">Preguntas frecuentes</p>
+      <div class="faq-item">
+        <div class="faq-q">¿Necesito experiencia para anotarme? <span class="arrow">↓</span></div>
+        <p class="faq-a">No para el taller de iniciación. Para los talleres de nivel intermedio es útil haber tenido contacto previo con la arcilla, pero no es excluyente. Si tenés dudas, escribime y te ayudo a elegir.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Qué pasa con las piezas? <span class="arrow">↓</span></div>
+        <p class="faq-a">Las piezas que hacés en el taller son tuyas. Quedan en el taller para secar y hornear, y te las entrego en el siguiente encuentro o coordinamos retiro o envío.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Tengo que llevar algo? <span class="arrow">↓</span></div>
+        <p class="faq-a">Solo ropa cómoda que no te importe manchar. Los materiales, herramientas y delantales están incluidos.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Dónde es el taller? <span class="arrow">↓</span></div>
+        <p class="faq-a">En mi taller en Buenos Aires (CABA). La dirección exacta te la mando al confirmar la reserva.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Cómo pago? <span class="arrow">↓</span></div>
+        <p class="faq-a">Por transferencia bancaria o efectivo. Te paso los datos al confirmar por WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SOBRE MÍ ══════════ -->
+<div id="sobre" class="page">
+  <div class="page-header">
+    <div class="container">
+      <p class="section-eyebrow">La persona detrás</p>
+      <h1 class="section-title">Sobre <em>mí</em></h1>
+    </div>
+  </div>
+
+  <div class="sobre-page container">
+    <div class="sobre-page-img">
+      <div class="sobre-foto">
+        <div class="img-placeholder" style="height:100%;min-height:500px">[ foto Vale ]</div>
+      </div>
+      <div class="sobre-valores">
+        <div class="valor-item">
+          <h5>Materialidad</h5>
+          <p>Arcillas y esmaltes de procedencia conocida, trabajados sin prisa.</p>
+        </div>
+        <div class="valor-item">
+          <h5>Series limitadas</h5>
+          <p>Cuando una serie se agota, no se repite. Cada colección es finita.</p>
+        </div>
+        <div class="valor-item">
+          <h5>Grupos pequeños</h5>
+          <p>Máximo 6 personas por taller. El espacio y la atención lo requieren.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sobre-content">
+      <p class="section-eyebrow">Mi historia</p>
+      <h2 class="section-title">Ocho años<br><em>con las manos</em><br>en la arcilla</h2>
+      <p>Llegué a la cerámica de casualidad, en un taller compartido donde casi no había espacio para ponerse. Lo que empezó como una práctica para sacarme del trabajo se convirtió en el trabajo.</p>
+      <p>Tardé unos años en entender que lo que me interesaba no era hacer piezas decorativas para mirar, sino objetos que se usen. Tazas que se agarren bien. Cuencos que tengan peso en la mano. Floreros que no compitan con lo que tienen adentro.</p>
+      <div class="sobre-quote">"No hago dos piezas iguales porque no puedo, y porque no quiero. La variación es parte del proceso, no un error que corregir."</div>
+      <p>Hoy trabajo sola en mi taller del barrio de [barrio], con un horno, una rueda de torno, y más arcilla de la que debería. Cuando no estoy haciendo piezas, doy talleres a grupos pequeños donde intento transmitir lo que me llevó años entender: que la cerámica no es difícil, es lenta.</p>
+      <p>Los talleres son grupos de seis personas como máximo. No porque sea snob, sino porque con más gente no se puede enseñar bien.</p>
+      <a href="#" class="btn-primary" onclick="showPage('contacto')" style="margin-top:1rem;display:inline-block">Escribime</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CONTACTO ══════════ -->
+<div id="contacto" class="page">
+  <div class="page-header">
+    <div class="container">
+      <p class="section-eyebrow">Estoy acá</p>
+      <h1 class="section-title">Hablemos</h1>
+    </div>
+  </div>
+
+  <div class="contacto-page container">
+    <div class="contacto-info">
+      <h3>¿En qué te puedo ayudar?</h3>
+      <p>Si querés saber si una pieza está disponible, hacer un encargo, anotarte a un taller o simplemente hacer una pregunta, escribime. Trato de responder dentro de las 48 horas.</p>
+
+      <div class="contacto-canales">
+        <a href="https://wa.me/5491100000000?text=Hola%20Vale!" target="_blank" class="canal">
+          <span class="canal-icon">💬</span>
+          <div class="canal-info">
+            <strong>WhatsApp</strong>
+            <span>La forma más rápida. Respondo en el día.</span>
+          </div>
+        </a>
+        <a href="https://instagram.com/valepasmanceramica" target="_blank" class="canal">
+          <span class="canal-icon">📷</span>
+          <div class="canal-info">
+            <strong>Instagram</strong>
+            <span>@valepasmanceramica</span>
+          </div>
+        </a>
+        <a href="mailto:hola@valepasmanceramica.com" class="canal">
+          <span class="canal-icon">✉️</span>
+          <div class="canal-info">
+            <strong>Email</strong>
+            <span>hola@valepasmanceramica.com</span>
+          </div>
+        </a>
+      </div>
+
+      <p class="horario-aviso">Respondo consultas de lunes a sábado, entre las 9 y las 20 hs.</p>
+    </div>
+
+    <div>
+      <p class="section-eyebrow" style="margin-bottom:1.5rem">Formulario de contacto</p>
+      <form class="contacto-form" onsubmit="handleForm(event)">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="tu@mail.com" required>
+        </div>
+        <div class="form-group">
+          <label>Me escribís por</label>
+          <select>
+            <option value="">Seleccioná una opción</option>
+            <option>Consulta sobre una pieza</option>
+            <option>Encargo personalizado</option>
+            <option>Información sobre talleres</option>
+            <option>Reserva de taller</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea rows="5" placeholder="Contame qué necesitás..." required></textarea>
+        </div>
+        <p class="form-nota">Respondo dentro de las 48 hs. Para consultas urgentes, escribime por WhatsApp.</p>
+        <button type="submit" class="btn-primary">Enviar mensaje</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAVEGACIÓN ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+// ── FILTRO PIEZAS ──
+function filterPiezas(cat, btn) {
+  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.piezas-grid .producto-card').forEach(card => {
+    card.style.display = (cat === 'todo' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+// ── MODAL DATA ──
+const piezas = {
+  'taza-miel': {
+    cat: 'Tazas', nombre: 'Taza Miel · serie A',
+    precio: '$8.500',
+    desc: 'Taza de cerámica esmaltada a mano con esmalte color miel. De mano pequeña, cómoda para sostener. Apta para lavavajillas y microondas.',
+    specs: [
+      { k: 'Medidas', v: '9 cm alto · 350 ml' },
+      { k: 'Material', v: 'Gres blanco' },
+      { k: 'Terminación', v: 'Esmalte brillante miel' },
+      { k: 'Stock', v: '3 disponibles' },
+      { k: 'Envío', v: 'A coordinar' },
+      { k: 'Retiro', v: 'En taller, CABA' }
+    ],
+    wpp: 'Hola%20Vale!%20Me%20interesa%20la%20Taza%20Miel%20serie%20A'
+  },
+  'cuenco-ceniza': {
+    cat: 'Cuencos', nombre: 'Cuenco Ceniza',
+    precio: '$12.000',
+    desc: 'Cuenco de tamaño mediano, ideal para desayuno, ensalada o como elemento decorativo. Esmalte en tonos ceniza con base en crudo.',
+    specs: [
+      { k: 'Medidas', v: '14 cm diám · 7 cm alto' },
+      { k: 'Material', v: 'Gres' },
+      { k: 'Terminación', v: 'Esmalte mate ceniza' },
+      { k: 'Stock', v: '2 disponibles' },
+      { k: 'Envío', v: 'A coordinar' },
+      { k: 'Retiro', v: 'En taller, CABA' }
+    ],
+    wpp: 'Hola%20Vale!%20Me%20interesa%20el%20Cuenco%20Ceniza'
+  },
+  'florero-campo': {
+    cat: 'Floreros', nombre: 'Florero Campo',
+    precio: '$15.500',
+    desc: 'Florero de cuello angosto y cuerpo amplio. Ideal para flores silvestres, una rama o solo como objeto. En esmalte verde oliva apagado sobre base terracota.',
+    specs: [
+      { k: 'Medidas', v: '18 cm alto' },
+      { k: 'Material', v: 'Terracota' },
+      { k: 'Terminación', v: 'Esmalte verde oliva' },
+      { k: 'Stock', v: '1 disponible' },
+      { k: 'Envío', v: 'A coordinar' },
+      { k: 'Retiro', v: 'En taller, CABA' }
+    ],
+    wpp: 'Hola%20Vale!%20Me%20interesa%20el%20Florero%20Campo'
+  },
+  'taza-gris': {
+    cat: 'Tazas', nombre: 'Taza Piedra',
+    precio: '$9.000',
+    desc: 'Taza nueva colección. Cuerpo cilíndrico con esmalte en capas que imita la textura de la piedra. Cada una sale diferente del horno.',
+    specs: [
+      { k: 'Medidas', v: '10 cm alto · 300 ml' },
+      { k: 'Material', v: 'Gres' },
+      { k: 'Terminación', v: 'Esmalte efecto piedra' },
+      { k: 'Stock', v: '4 disponibles' },
+      { k: 'Envío', v: 'A coordinar' },
+      { k: 'Retiro', v: 'En taller, CABA' }
+    ],
+    wpp: 'Hola%20Vale!%20Me%20interesa%20la%20Taza%20Piedra'
+  },
+  'set-desayuno': {
+    cat: 'Sets', nombre: 'Set Desayuno · 2 piezas',
+    precio: '$19.500',
+    desc: 'Taza + cuenco de la misma colección. Pensado para armar cuando querés regalar algo completo. Se puede personalizar el color coordinando por WhatsApp.',
+    specs: [
+      { k: 'Incluye', v: 'Taza + cuenco' },
+      { k: 'Material', v: 'Gres blanco' },
+      { k: 'Presentación', v: 'En bolsa de tela' },
+      { k: 'Stock', v: '5 sets disponibles' },
+      { k: 'Envío', v: 'A coordinar' },
+      { k: 'Retiro', v: 'En taller, CABA' }
+    ],
+    wpp: 'Hola%20Vale!%20Me%20interesa%20el%20Set%20Desayuno'
+  },
+  'pieza-unica-1': {
+    cat: 'Piezas únicas', nombre: 'Vasija Irregular N°3',
+    precio: '$28.000',
+    desc: 'Pieza construida con técnica de rollo, sin simetría intencional. Esmalte azul grisáceo sobre base cruda. No se repite.',
+    specs: [
+      { k: 'Medidas', v: '22 cm alto (aprox.)' },
+      { k: 'Material', v: 'Gres' },
+      { k: 'Terminación', v: 'Esmalte azul grisáceo' },
+      { k: 'Stock', v: 'Única' },
+      { k: 'Envío', v: 'A coordinar' },
+      { k: 'Retiro', v: 'En taller, CABA' }
+    ],
+    wpp: 'Hola%20Vale!%20Me%20interesa%20la%20Vasija%20Irregular%20N%C2%B03'
+  }
+};
+
+function openModal(id) {
+  const p = piezas[id];
+  if (!p) return;
+  document.getElementById('modalCat').textContent = p.cat;
+  document.getElementById('modalNombre').textContent = p.nombre;
+  document.getElementById('modalPrecio').textContent = p.precio;
+  document.getElementById('modalDesc').textContent = p.desc;
+  document.getElementById('modalSpecs').innerHTML = p.specs.map(s =>
+    `<div class="spec-item"><strong>${s.k}</strong>${s.v}</div>`
+  ).join('');
+  document.getElementById('modalWpp').href =
+    `https://wa.me/5491100000000?text=${p.wpp}`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+// ── FAQ ──
+document.addEventListener('click', e => {
+  const item = e.target.closest('.faq-item');
+  if (item) item.classList.toggle('open');
+});
+
+// ── FORM ──
+function handleForm(e) {
+  e.preventDefault();
+  alert('¡Mensaje recibido! Te respondo pronto por email.');
+  e.target.reset();
+}
+</script>
+</body>
+</html>
